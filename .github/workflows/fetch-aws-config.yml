@@ -64,7 +64,7 @@ jobs:
       # Pinned by mutable tag, which is not the org convention (consumers pin by
       # @sha256: and verify the cosign signature). Moving to a digest pin is
       # tracked separately rather than bundled into an evidence fix.
-      image: risksentinel/sparc-auditor:v1.2.1
+      image: risksentinel/sparc-auditor:v1.8.0
       credentials:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -188,7 +188,7 @@ jobs:
       # The uploaded artifact IS "our output": the caller collects it and its
       # aggregate-failures step feeds the downstream OSCAL/ATO pipeline, which
       # already ingests artifacts of this shape. (S3 archival, if ever wanted, is a
-      # separate ubuntu-latest publish job — the scanner image has no aws CLI.)
+      # separate publish job.)
       - name: Upload HDF artifacts
         uses: actions/upload-artifact@v7
         with:
