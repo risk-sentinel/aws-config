@@ -55,7 +55,7 @@ jobs:
       # been shown to produce them end to end.
       #
       # WHERE the tags were lost is not settled. It was attributed to the
-      # `--to hdf@1` downgrade, but that step preserves tags under BOTH 3.2.0
+      # legacy-shape downgrade, but that step preserves tags under BOTH 3.2.0
       # and 3.4.1 when the input carries them. The
       # remaining suspect is `hdf fetch aws-config` itself under 3.2.0, which
       # was never tested at that version. The bump fixes the observed symptom
@@ -127,10 +127,10 @@ jobs:
           # pipeline artifact). Going fully hdf-cli-native for OSCAL is a later migration.
           #
           # Do NOT `hdf validate` the downgraded output — the hdf CLI validates only its OWN
-          # (new) schema and rejects its own --to hdf@1 legacy form ("baselines is required").
+          # (new) schema and rejects its own --to hdf@2 legacy form ("baselines is required").
           # The correct check is that the pipeline shape (profiles[].controls[]) is present.
-          hdf convert "${raw}" --to hdf@1 -o "${art}"
-          [ -s "${art}" ] || { echo "::error::normalize (--to hdf@1) produced no output (${art})"; exit 1; }
+          hdf convert "${raw}" --to hdf@2 -o "${art}"
+          [ -s "${art}" ] || { echo "::error::normalize (--to hdf@2) produced no output (${art})"; exit 1; }
           # Stamp the workload/target into the passthrough of the pipeline artifact.
           saf supplement passthrough write -i "${art}" -f "passthrough-${REGION}.json"
           # Assert the pipeline SHAPE and the control ATTRIBUTION.
