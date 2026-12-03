@@ -55,7 +55,7 @@ jobs:
       # been shown to produce them end to end.
       #
       # WHERE the tags were lost is not settled. It was attributed to the
-      # `--to hdf@1` downgrade, but that step preserves tags under BOTH 3.2.0
+      # legacy-shape downgrade, but that step preserves tags under BOTH 3.2.0
       # and 3.4.1 when the input carries them. The
       # remaining suspect is `hdf fetch aws-config` itself under 3.2.0, which
       # was never tested at that version. The bump fixes the observed symptom
@@ -64,7 +64,7 @@ jobs:
       # Pinned by mutable tag, which is not the org convention (consumers pin by
       # @sha256: and verify the cosign signature). Moving to a digest pin is
       # tracked separately rather than bundled into an evidence fix.
-      image: risksentinel/sparc-auditor:v1.2.1
+      image: risksentinel/sparc-auditor:v1.8.0
       credentials:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -127,10 +127,10 @@ jobs:
           # pipeline artifact). Going fully hdf-cli-native for OSCAL is a later migration.
           #
           # Do NOT `hdf validate` the downgraded output — the hdf CLI validates only its OWN
-          # (new) schema and rejects its own --to hdf@1 legacy form ("baselines is required").
+          # (new) schema and rejects its own --to hdf@2 legacy form ("baselines is required").
           # The correct check is that the pipeline shape (profiles[].controls[]) is present.
-          hdf convert "${raw}" --to hdf@1 -o "${art}"
-          [ -s "${art}" ] || { echo "::error::normalize (--to hdf@1) produced no output (${art})"; exit 1; }
+          hdf convert "${raw}" --to hdf@2 -o "${art}"
+          [ -s "${art}" ] || { echo "::error::normalize (--to hdf@2) produced no output (${art})"; exit 1; }
           # Stamp the workload/target into the passthrough of the pipeline artifact.
           saf supplement passthrough write -i "${art}" -f "passthrough-${REGION}.json"
           # Assert the pipeline SHAPE and the control ATTRIBUTION.
@@ -188,7 +188,7 @@ jobs:
       # The uploaded artifact IS "our output": the caller collects it and its
       # aggregate-failures step feeds the downstream OSCAL/ATO pipeline, which
       # already ingests artifacts of this shape. (S3 archival, if ever wanted, is a
-      # separate ubuntu-latest publish job — the scanner image has no aws CLI.)
+      # separate publish job.)
       - name: Upload HDF artifacts
         uses: actions/upload-artifact@v7
         with:

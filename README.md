@@ -42,7 +42,7 @@ contract.
 
 ## Output
 
-Per-region artifact **`aws-config-<account>-<region>.hdf.json`** — the hdf-cli fetch output **normalized to the legacy `profiles[].controls[]` HDF schema** via `hdf convert --to hdf@1`, so it drops straight into the existing `failure_export` / `hdf_to_oscal.py` pipeline with **no custom shape-handling**. Plus the SAF cross-check `.saf.hdf.json` (already that schema). The richer hdf-cli `baselines[]/requirements[]` form is kept locally as `.raw.json` (not uploaded) pending the fully-native-OSCAL migration.
+Per-region artifact **`aws-config-<account>-<region>.hdf.json`** — the hdf-cli fetch output **normalized to the legacy `profiles[].controls[]` HDF schema** via `hdf convert --to hdf@2`, so it drops straight into the existing `failure_export` / `hdf_to_oscal.py` pipeline with **no custom shape-handling**. Plus the SAF cross-check `.saf.hdf.json` (already that schema). The richer hdf-cli `baselines[]/requirements[]` form is kept locally as `.raw.json` (not uploaded) pending the fully-native-OSCAL migration.
 
 The **artifact is the output**: the caller's `aggregate-failures` step collects it and feeds the **downstream OSCAL/ATO pipeline** (which already ingests artifacts of this shape). No S3 upload here (the scanner image has no `aws` CLI).
 
