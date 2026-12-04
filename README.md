@@ -61,7 +61,7 @@ The **artifact is the output**: the caller's `aggregate-failures` step collects 
 | **AWS Config enabled + recording** (NIST 800-53 r5 conformance pack) | your IaC repo, e.g. `AWS/config/` | enable the recorder + conformance pack |
 | **Scanner-role AWS Config read** | your IaC repo | grant AWS Config read to the scanner role |
 | **`DOCKERHUB_*`** (authenticated image pulls) | org secrets | present |
-| **`hdf` + `saf` CLIs** | `sparc-auditor` v0.1.5 | present (hdf 3.2.0) |
+| **`hdf` + `saf` CLIs** | `sparc-auditor` v1.8.0, pinned by digest | present (hdf 3.8.0, SAF 1.8.0) |
 
 ## Scope
 
